@@ -28,6 +28,10 @@ namespace QTKD.Api.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Content")
+                        .HasMaxLength(10000)
+                        .HasColumnType("character varying(10000)");
+
                     b.Property<string>("ContractNo")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -66,6 +70,51 @@ namespace QTKD.Api.Data.Migrations
                             StartDate = new DateOnly(2026, 10, 1),
                             Status = "Draft"
                         });
+                });
+
+            modelBuilder.Entity("QTKD.Api.Domain.ContractAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ContractId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("character varying(260)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractId");
+
+                    b.ToTable("ContractAttachments");
+                });
+
+            modelBuilder.Entity("QTKD.Api.Domain.ContractSubmission", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<Guid>("ContractId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("SubmittedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractId")
+                        .IsUnique();
+
+                    b.ToTable("ContractSubmissions");
                 });
 
             modelBuilder.Entity("QTKD.Api.Domain.Customer", b =>
@@ -173,6 +222,28 @@ namespace QTKD.Api.Data.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("QTKD.Api.Domain.ContractAttachment", b =>
+                {
+                    b.HasOne("QTKD.Api.Domain.Contract", "Contract")
+                        .WithMany("Attachments")
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Contract");
+                });
+
+            modelBuilder.Entity("QTKD.Api.Domain.ContractSubmission", b =>
+                {
+                    b.HasOne("QTKD.Api.Domain.Contract", "Contract")
+                        .WithOne("Submission")
+                        .HasForeignKey("QTKD.Api.Domain.ContractSubmission", "ContractId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Contract");
+                });
+
             modelBuilder.Entity("QTKD.Api.Domain.PriceItem", b =>
                 {
                     b.HasOne("QTKD.Api.Domain.PriceList", "PriceList")
@@ -182,6 +253,13 @@ namespace QTKD.Api.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("PriceList");
+                });
+
+            modelBuilder.Entity("QTKD.Api.Domain.Contract", b =>
+                {
+                    b.Navigation("Attachments");
+
+                    b.Navigation("Submission");
                 });
 
             modelBuilder.Entity("QTKD.Api.Domain.Customer", b =>
