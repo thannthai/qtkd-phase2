@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # local secrets
 .env
+
+# Giữ lại minh chứng kiểm thử tuần 07 (template ở trên ignore "test-results/")
+!/docs/test-results/

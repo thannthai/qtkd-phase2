@@ -1,0 +1,190 @@
+
+[1;36m=== 1. Tạo Customer[0m
+HTTP 201
+{
+    "id": "e4f8a3f0-c751-43bc-ac5c-5d8d2027407c",
+    "name": "C\u00f4ng ty Demo 111020",
+    "status": "Active"
+}
+
+[1;36m=== 1b. Tạo Customer thiếu tên -> 400[0m
+HTTP 400
+{
+    "status": 400,
+    "code": "VALIDATION_FAILED",
+    "message": "D\u1eef li\u1ec7u g\u1eedi l\u00ean kh\u00f4ng h\u1ee3p l\u1ec7.",
+    "errors": [
+        {
+            "code": "Name",
+            "message": "The Name field is required."
+        }
+    ]
+}
+
+[1;36m=== 2. Tạo Contract ở trạng thái Draft (chưa có nội dung và tệp)[0m
+HTTP 201
+{
+    "id": "26a3e130-28ba-4798-945e-c50574c50df6",
+    "contractNo": "HD-DEMO-111020",
+    "customerId": "e4f8a3f0-c751-43bc-ac5c-5d8d2027407c",
+    "customerName": "C\u00f4ng ty Demo 111020",
+    "startDate": "2026-10-01",
+    "endDate": "2027-09-30",
+    "status": "Draft",
+    "content": null,
+    "attachments": [],
+    "submissionId": null
+}
+
+[1;36m=== 3. Gửi trình duyệt khi thiếu dữ liệu -> 400 (CTR-02), hợp đồng giữ nguyên Draft[0m
+HTTP 400
+{
+    "status": 400,
+    "code": "CTR-02",
+    "message": "H\u1ee3p \u0111\u1ed3ng ch\u01b0a \u0111\u1ee7 \u0111i\u1ec1u ki\u1ec7n g\u1eedi tr\u00ecnh duy\u1ec7t.",
+    "errors": [
+        {
+            "code": "CONTENT_REQUIRED",
+            "message": "Thi\u1ebfu n\u1ed9i dung h\u1ee3p \u0111\u1ed3ng b\u1eaft bu\u1ed9c."
+        },
+        {
+            "code": "ATTACHMENT_REQUIRED",
+            "message": "Thi\u1ebfu t\u1ec7p \u0111\u00ednh k\u00e8m b\u1eaft bu\u1ed9c (c\u1ea7n \u00edt nh\u1ea5t 1 t\u1ec7p)."
+        }
+    ]
+}
+   ContractNo   | Status 
+----------------+--------
+ HD-DEMO-111020 | Draft
+(1 row)
+
+ so_phien_gui 
+--------------
+            0
+(1 row)
+
+
+[1;36m=== 4. Bổ sung dữ liệu: sửa nội dung (PUT) và thêm tệp đính kèm[0m
+HTTP 200
+{
+    "id": "26a3e130-28ba-4798-945e-c50574c50df6",
+    "contractNo": "HD-DEMO-111020",
+    "customerId": "e4f8a3f0-c751-43bc-ac5c-5d8d2027407c",
+    "customerName": "C\u00f4ng ty Demo 111020",
+    "startDate": "2026-10-01",
+    "endDate": "2027-09-30",
+    "status": "Draft",
+    "content": "H\u1ee3p \u0111\u1ed3ng d\u1ecbch v\u1ee5 c\u1ea3ng 12 th\u00e1ng",
+    "attachments": [],
+    "submissionId": null
+}
+HTTP 201
+{
+    "id": "bc7dc5a2-2212-4bee-b50a-07b6fc89d3aa",
+    "fileName": "hop-dong-ky-ket.pdf"
+}
+
+[1;36m=== 5. Gửi lại -> 200, chuyển sang PendingApproval (CTR-03: không đi thẳng sang Approved)[0m
+HTTP 200
+{
+    "contractId": "26a3e130-28ba-4798-945e-c50574c50df6",
+    "status": "PendingApproval",
+    "submissionId": "1abe3d17-59c9-4e2b-8c0c-6bff53862e71"
+}
+
+[1;36m=== 6. Xem trạng thái trong database[0m
+   ContractNo   |     Status      
+----------------+-----------------
+ HD-DEMO-111020 | PendingApproval
+(1 row)
+
+              ContractId              |          SubmittedAt          |      Comment      
+--------------------------------------+-------------------------------+-------------------
+ 26a3e130-28ba-4798-945e-c50574c50df6 | 2026-12-10 04:10:22.345185+00 | Gửi duyệt lần đầu
+(1 row)
+
+
+[1;36m=== 7. Gửi lần hai cùng hợp đồng -> 409, không tạo thêm phiên xử lý[0m
+HTTP 409
+{
+    "status": 409,
+    "code": "INVALID_STATE",
+    "message": "Kh\u00f4ng th\u1ec3 g\u1eedi tr\u00ecnh duy\u1ec7t khi h\u1ee3p \u0111\u1ed3ng \u0111ang \u1edf tr\u1ea1ng th\u00e1i PendingApproval; ch\u1ec9 h\u1ee3p \u0111\u1ed3ng Draft m\u1edbi \u0111\u01b0\u1ee3c g\u1eedi.",
+    "errors": null
+}
+ so_phien_gui 
+--------------
+            1
+(1 row)
+
+
+[1;36m=== 8. Sửa hợp đồng đang PendingApproval -> 409 (CTR-01), dữ liệu giữ nguyên[0m
+HTTP 409
+{
+    "status": 409,
+    "code": "CTR-01",
+    "message": "Kh\u00f4ng \u0111\u01b0\u1ee3c s\u1eeda h\u1ee3p \u0111\u1ed3ng \u1edf tr\u1ea1ng th\u00e1i PendingApproval; ch\u1ec9 s\u1eeda khi Draft ho\u1eb7c RevisionRequested.",
+    "errors": null
+}
+            Content             
+--------------------------------
+ Hợp đồng dịch vụ cảng 12 tháng
+(1 row)
+
+
+[1;36m=== 9. Pricing: tạo PriceList, thêm PriceItem, các trường hợp lỗi[0m
+HTTP 201
+{
+    "id": "5bf24d02-4876-48dd-a041-c020a4a6552e",
+    "name": "B\u1ea3ng gi\u00e1 demo 111020",
+    "effectiveDate": "2026-10-01",
+    "items": []
+}
+HTTP 201
+{
+    "serviceCode": "PORT-HANDLING",
+    "unitPrice": 150000
+}
+-- trùng mã dịch vụ -> 409
+HTTP 409
+{
+    "status": 409,
+    "code": "DUPLICATE_SERVICE_CODE",
+    "message": "M\u00e3 d\u1ecbch v\u1ee5 \u0111\u00e3 c\u00f3 trong b\u1ea3ng gi\u00e1 n\u00e0y.",
+    "errors": null
+}
+-- đơn giá <= 0 -> 400
+HTTP 400
+{
+    "status": 400,
+    "code": "VALIDATION_FAILED",
+    "message": "\u0110\u01a1n gi\u00e1 kh\u00f4ng h\u1ee3p l\u1ec7.",
+    "errors": [
+        {
+            "code": "UNIT_PRICE_INVALID",
+            "message": "\u0110\u01a1n gi\u00e1 ph\u1ea3i l\u1edbn h\u01a1n 0."
+        }
+    ]
+}
+-- bảng giá không tồn tại -> 404
+HTTP 404
+{
+    "status": 404,
+    "code": "NOT_FOUND",
+    "message": "Kh\u00f4ng t\u00ecm th\u1ea5y b\u1ea3ng gi\u00e1.",
+    "errors": null
+}
+HTTP 200
+{
+    "id": "5bf24d02-4876-48dd-a041-c020a4a6552e",
+    "name": "B\u1ea3ng gi\u00e1 demo 111020",
+    "effectiveDate": "2026-10-01",
+    "items": [
+        {
+            "serviceCode": "PORT-HANDLING",
+            "unitPrice": 150000.0
+        }
+    ]
+}
+
+[1;36m=== Xong. (Chạy lại script được: số hợp đồng tự đổi theo giờ.)[0m

@@ -1,0 +1,94 @@
+# dotnet test – 2026-12-10 11:09:57 – SDK 8.0.403
+# Database thật (qtkd) TRƯỚC khi test: customers=3 contracts=2 submissions=1 pricelists=2 priceitems=3
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  QTKD.Api -> /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/src/QTKD.Api/bin/Debug/net8.0/QTKD.Api.dll
+  QTKD.UnitTests -> /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/tests/QTKD.UnitTests/bin/Debug/net8.0/QTKD.UnitTests.dll
+Test run for /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/tests/QTKD.UnitTests/bin/Debug/net8.0/QTKD.UnitTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (arm64)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.10)
+[xUnit.net 00:00:00.04]   Discovering: QTKD.UnitTests
+[xUnit.net 00:00:00.08]   Discovered:  QTKD.UnitTests
+[xUnit.net 00:00:00.08]   Starting:    QTKD.UnitTests
+  Passed QTKD.UnitTests.ContractRulesTests.CTR01_CanEdit_False_o_cac_trang_thai_con_lai(status: PendingApproval) [2 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR01_CanEdit_False_o_cac_trang_thai_con_lai(status: Active) [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR01_CanEdit_False_o_cac_trang_thai_con_lai(status: Approved) [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR01_CanEdit_False_o_cac_trang_thai_con_lai(status: Rejected) [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Noi_dung_rong_hoac_chi_khoang_trang_bi_coi_la_thieu(content: "") [4 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Noi_dung_rong_hoac_chi_khoang_trang_bi_coi_la_thieu(content: "   ") [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR01_Chi_dung_hai_trang_thai_duoc_sua [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Ngay_bat_dau_sau_ngay_ket_thuc_tra_ve_DATES_INVALID [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Hop_dong_day_du_khong_co_vi_pham [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.Customer_Active_la_hop_le_va_null_hoac_Inactive_la_khong_hop_le [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Customer_Inactive_tra_ve_CUSTOMER_INVALID [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Ngay_bat_dau_bang_ngay_ket_thuc_khong_hop_le [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Khong_co_Customer_tra_ve_CUSTOMER_INVALID [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Thieu_nhieu_dieu_kien_tra_ve_TAT_CA_khong_dung_o_loi_dau_tien [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR03_Draft_sang_PendingApproval_duoc_phep [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR03_Draft_sang_Approved_bi_tu_choi [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR01_CanEdit_True_khi_Draft_hoac_RevisionRequested(status: Draft) [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR01_CanEdit_True_khi_Draft_hoac_RevisionRequested(status: RevisionRequested) [1 ms]
+[xUnit.net 00:00:00.13]   Finished:    QTKD.UnitTests
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Vi_pham_co_thong_bao_de_hien_thi_cho_nguoi_dung [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Thieu_tep_dinh_kem_tra_ve_ATTACHMENT_REQUIRED [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR02_Thieu_noi_dung_tra_ve_CONTENT_REQUIRED [< 1 ms]
+  Passed QTKD.UnitTests.ContractRulesTests.CTR03_Chi_co_dung_mot_chuyen_trang_thai_duoc_phep_la_Draft_sang_PendingApproval [2 ms]
+Results File: /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/docs/test-results/unit-tests.trx
+Test Run Successful.
+Total tests: 22
+     Passed: 22
+ Total time: 0,4970 Seconds
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  QTKD.Api -> /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/src/QTKD.Api/bin/Debug/net8.0/QTKD.Api.dll
+  QTKD.IntegrationTests -> /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/tests/QTKD.IntegrationTests/bin/Debug/net8.0/QTKD.IntegrationTests.dll
+Test run for /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/tests/QTKD.IntegrationTests/bin/Debug/net8.0/QTKD.IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (arm64)
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.10)
+[xUnit.net 00:00:00.04]   Discovering: QTKD.IntegrationTests
+[xUnit.net 00:00:00.07]   Discovered:  QTKD.IntegrationTests
+[xUnit.net 00:00:00.08]   Starting:    QTKD.IntegrationTests
+  Passed QTKD.IntegrationTests.Tests.ContractEditTests.Tao_Contract_voi_Customer_khong_hop_le_bi_tu_choi [768 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractEditTests.TC03_Sua_Contract_o_Draft_thanh_cong_khi_du_lieu_hop_le [129 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractEditTests.Sua_Contract_khong_ton_tai_tra_404_va_Contract_moi_luon_la_Draft [11 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractEditTests.Tao_Contract_trung_so_hop_dong_tra_409 [12 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractEditTests.TC04_Sua_Contract_o_PendingApproval_bi_tu_choi_va_du_lieu_giu_nguyen [68 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractEditTests.Tao_Contract_ngay_bat_dau_sau_ngay_ket_thuc_bi_tu_choi [4 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractEditTests.Them_tep_dinh_kem_khi_PendingApproval_cung_bi_tu_choi_theo_CTR01 [40 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.TC08_Submit_lap_mot_Contract_khong_tao_them_ket_qua_xu_ly_trung [31 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.Submit_voi_comment_qua_dai_bi_tu_choi_va_khong_doi_trang_thai [26 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.Submit_khong_co_body_van_hoat_dong_binh_thuong [14 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.Id_khong_phai_GUID_khong_khop_route_tra_404 [< 1 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.TC06_Submit_Contract_hop_le_chuyen_sang_PendingApproval_va_tao_dung_mot_phien [23 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.TC07_Chuyen_Draft_thang_sang_Approved_bi_tu_choi [14 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.Submit_thieu_dung_mot_dieu_kien_chi_bao_dung_dieu_kien_do [13 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.Submit_hop_dong_khong_ton_tai_tra_404 [1 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.Submit_khi_Customer_da_bi_vo_hieu_hoa_sau_khi_tao_hop_dong_bi_tu_choi [16 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.TC05_Submit_Contract_thieu_dieu_kien_CTR02_bi_tu_choi_va_van_la_Draft [13 ms]
+  Passed QTKD.IntegrationTests.Tests.ContractSubmitTests.TC08_Nhieu_yeu_cau_submit_DONG_THOI_chi_mot_yeu_cau_thanh_cong [87 ms]
+  Passed QTKD.IntegrationTests.Tests.CustomerTests.Cap_nhat_Customer_luu_vao_DB_va_Customer_khong_ton_tai_tra_404 [13 ms]
+  Passed QTKD.IntegrationTests.Tests.CustomerTests.TC01_Tao_Customer_hop_le_tao_duoc_va_doc_lai_tu_DB [9 ms]
+  Passed QTKD.IntegrationTests.Tests.CustomerTests.TC02_Tao_Customer_thieu_ten_bi_tu_choi_co_thong_bao_loi_va_khong_luu_DB(body: "{\"name\":\"\"}") [6 ms]
+  Passed QTKD.IntegrationTests.Tests.CustomerTests.TC02_Tao_Customer_thieu_ten_bi_tu_choi_co_thong_bao_loi_va_khong_luu_DB(body: "{}") [1 ms]
+  Passed QTKD.IntegrationTests.Tests.CustomerTests.TC02_Tao_Customer_thieu_ten_bi_tu_choi_co_thong_bao_loi_va_khong_luu_DB(body: "{\"name\":\"   \"}") [11 ms]
+  Passed QTKD.IntegrationTests.Tests.CustomerTests.Tao_Customer_ten_dai_qua_200_ky_tu_bi_tu_choi [1 ms]
+  Passed QTKD.IntegrationTests.Tests.CustomerTests.Status_khong_hop_le_bi_tu_choi_theo_dung_mau_loi [1 ms]
+  Passed QTKD.IntegrationTests.Tests.DatabaseSafetyTests.API_trong_test_ket_noi_vao_database_rieng_qtkd_test_khong_phai_database_that [1 ms]
+  Passed QTKD.IntegrationTests.Tests.DatabaseSafetyTests.Migration_da_ap_dung_va_co_du_lieu_mau_cua_tuan_05 [23 ms]
+[xUnit.net 00:00:02.66]   Finished:    QTKD.IntegrationTests
+  Passed QTKD.IntegrationTests.Tests.PricingTests.Tao_PriceList_them_PriceItem_va_doc_lai_dung_lien_ket [55 ms]
+  Passed QTKD.IntegrationTests.Tests.PricingTests.Them_PriceItem_vao_bang_gia_khong_ton_tai_tra_404 [1 ms]
+  Passed QTKD.IntegrationTests.Tests.PricingTests.Don_gia_thap_phan_duoc_chap_nhan_khong_phu_thuoc_locale_may [7 ms]
+  Passed QTKD.IntegrationTests.Tests.PricingTests.Don_gia_khong_duong_bi_tu_choi_400_khong_phai_500(price: -5) [6 ms]
+  Passed QTKD.IntegrationTests.Tests.PricingTests.Don_gia_khong_duong_bi_tu_choi_400_khong_phai_500(price: 0) [3 ms]
+  Passed QTKD.IntegrationTests.Tests.PricingTests.Trung_ma_dich_vu_trong_cung_bang_gia_tra_409_va_khong_doi_gia_cu [7 ms]
+Results File: /Users/thaichithanh/Documents/Modern IS Development/Lab7/source/docs/test-results/integration-tests.trx
+Test Run Successful.
+Total tests: 33
+     Passed: 33
+ Total time: 3,0165 Seconds
+# Database thật (qtkd) SAU khi test:   customers=3 contracts=2 submissions=1 pricelists=2 priceitems=3

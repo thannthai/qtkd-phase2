@@ -9,6 +9,7 @@
 set -u
 API="${API:-http://localhost:5216}"
 DB_CONTAINER="${DB_CONTAINER:-qtkd-postgres}"
+DB_NAME="${DB_NAME:-qtkd}"            # đổi sang qtkd_test để demo trên database kiểm thử
 SUFFIX="$(date +%H%M%S)"   # để số hợp đồng không trùng giữa các lần chạy
 
 say()  { printf '\n\033[1;36m=== %s\033[0m\n' "$*"; }
@@ -27,7 +28,7 @@ call() {
 }
 field() { printf '%s' "$BODY" | python3 -c "import sys,json; print(json.load(sys.stdin)$1)"; }
 # sql "câu 1" ["câu 2" ...] -> chạy lần lượt từng câu truy vấn trong PostgreSQL
-sql()   { local a=(); for q in "$@"; do a+=(-c "$q"); done; docker exec "$DB_CONTAINER" psql -U qtkd -d qtkd "${a[@]}"; }
+sql()   { local a=(); for q in "$@"; do a+=(-c "$q"); done; docker exec "$DB_CONTAINER" psql -U qtkd -d "$DB_NAME" "${a[@]}"; }
 
 say "1. Tạo Customer"
 call POST /api/customers '{"name":"Công ty Demo '"$SUFFIX"'"}'
